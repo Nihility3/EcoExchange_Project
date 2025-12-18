@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoExchange - Sustainable Trading Platform</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom styles for the EcoExchange feel */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F0FDF4; /* Green 50 for a light, earthy background */
+        }
+        .message-box {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.3s ease-in-out;
+            pointer-events: none;
+        }
+        .message-box.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        /* Custom step indicator for How It Works page */
+        .step-card:nth-child(even) .step-icon {
+            @apply bg-eco-secondary text-white;
+        }
+        .step-card:nth-child(odd) .step-icon {
+            @apply bg-eco-primary text-white;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'eco-primary': '#10B981', /* Emerald 500 */
+                        'eco-secondary': '#06B6D4', /* Cyan 600 */
+                        'eco-dark': '#1F2937',
+                    }
+                }
+            }
+        }
+
+        let currentPage = 'home';
+        // mainContainerId is used to reference the main DOM element
+        const mainContainerId = 'main-content-container';
+
+        // --- Utility Functions ---
+
+        /**
+         * Shows a transient message box notification.
+         * @param {string} message The message to display.
+         * @param {string} type The type of message ('success' or 'info').
+         */
+        function showMessage(message, type = 'info') {
+            const box = document.getElementById('messageBox');
+            const iconElement = document.getElementById('messageIcon');
+            const textElement = document.getElementById('messageText');
+
+            if (!box || !iconElement || !textElement) return;
+
+            // Reset classes
+            box.className = 'message-box p-4 rounded-lg shadow-xl flex items-center space-x-3';
+            
+            // Set content and color based on type
+            textElement.textContent = message;
+
+            if (type === 'success') {
+                box.classList.add('bg-eco-primary', 'text-white');
+                iconElement.innerHTML = `<i data-lucide="check-circle" class="w-6 h-6"></i>`;
+            } else { // info
+                box.classList.add('bg-eco-secondary', 'text-white');
+                iconElement.innerHTML = `<i data-lucide="info" class="w-6 h-6"></i>`;
+            }
+
+            // Ensure icons are rendered (Lucide function)
+            lucide.createIcons();
+
+            // Show and hide
+            box.classList.add('show');
+            setTimeout(() => {
+                box.classList.remove('show');
+            }, 3000);
+        }
+
+        // --- Page Templates ---
+
+        /**
+         * The Home Page content template.
+         */
+        function getHomePageHtml() {
+            return `
+                <!-- Hero Section & Search -->
+                <section class="text-center mb-16 bg-white p-8 sm:p-12 rounded-2xl shadow-xl border-t-4 border-eco-primary">
+                    <h1 class="text-4xl sm:text-5xl font-extrabold text-eco-dark mb-4 leading-tight">
+                        Swap Goodness. <span class="text-eco-primary">Live Sustainably.</span>
+                    </h1>
+                    <p class="text-xl text-gray-500 mb-8">
+                        The leading community for exchanging pre-loved goods, homemade, and sustainable items.
+                    </p>
+                    
+                    <!-- Search Bar -->
+                    <form id="searchForm" class="max-w-3xl mx-auto">
+                        <div class="relative flex rounded-full shadow-lg overflow-hidden border-2 border-eco-secondary/50">
+                            <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5 hidden sm:block"></i>
+                            <input type="search" placeholder="Search for books, clothes, tools, or services..." 
+                                class="w-full px-4 sm:pl-12 py-4 text-lg border-none focus:ring-0 focus:border-eco-primary placeholder-gray-400"
+                                name="query">
+                            <button type="submit" 
+                                class="flex items-center justify-center px-6 text-white bg-eco-secondary hover:bg-cyan-700 transition duration-200 font-semibold">
+                                <span class="hidden sm:inline">Search</span>
+                                <i data-lucide="search" class="w-6 h-6 sm:hidden"></i>
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Categories Section -->
+                <section class="mb-16">
+                    <h2 class="text-3xl font-bold text-eco-dark mb-6 text-center">Popular Exchange Categories</h2>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                        
+                        <!-- Category Card 1: Books & Media -->
+                        <div class="category-card text-center p-6 bg-white rounded-xl shadow-md hover:shadow-lg transition duration-200 cursor-pointer border-b-4 border-amber-500/80">
+                            <i data-lucide="book-open" class="w-10 h-10 text-amber-600 mx-auto mb-3"></i>
+                            <p class="font-semibold text-lg">Books & Media</p>
+                            <p class="text-sm text-gray-500">Read, swap, and learn.</p>
+                        </div>
+                        
+                        <!-- Category Card 2: Clothing -->
+                        <div class="category-card text-center p-6 bg-white rounded-xl shadow-md hover:shadow-lg transition duration-200 cursor-pointer border-b-4 border-sky-500/80">
+                            <i data-lucide="shirt" class="w-10 h-10 text-sky-600 mx-auto mb-3"></i>
+                            <p class="font-semibold text-lg">Clothing</p>
+                            <p class="text-sm text-gray-500">Pre-loved fashion.</p>
+                        </div>
+
+                        <!-- Category Card 3: Home & Garden -->
+                        <div class="category-card text-center p-6 bg-white rounded-xl shadow-md hover:shadow-lg transition duration-200 cursor-pointer border-b-4 border-lime-500/80">
+                            <i data-lucide="flower" class="w-10 h-10 text-lime-600 mx-auto mb-3"></i>
+                            <p class="font-semibold text-lg">Home & Garden</p>
+                            <p class="text-sm text-gray-500">Plants, tools, and decor.</p>
+                        </div>
+
+                        <!-- Category Card 4: Skill Services -->
+                        <div class="category-card text-center p-6 bg-white rounded-xl shadow-md hover:shadow-lg transition duration-200 cursor-pointer border-b-4 border-indigo-500/80">
+                            <i data-lucide="tool" class="w-10 h-10 text-indigo-600 mx-auto mb-3"></i>
+                            <p class="font-semibold text-lg">Skill Services</p>
+                            <p class="text-sm text-gray-500">Swap time and talent.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Featured Listings -->
+                <section class="mb-16">
+                    <h2 class="text-3xl font-bold text-eco-dark mb-6 text-center">Latest Swaps Near You</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                        
+                        <!-- Listing Card 1: Reusable Bags -->
+                        <div class="bg-white rounded-xl shadow-xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                            <!-- Placeholder Image (400x250) -->
+                            <img src="https://placehold.co/400x250/10B981/ffffff?text=Reusable+Bags" 
+                                alt="Set of 5 Reusable Cotton Bags" 
+                                class="w-full h-48 object-cover"
+                                onerror="this.onerror=null;this.src='https://placehold.co/400x250/10B981/ffffff?text=Image+Unavailable';">
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="text-xl font-bold text-eco-dark">Handmade Shopping Bags</h3>
+                                    <span class="text-sm font-semibold px-3 py-1 rounded-full bg-eco-primary/20 text-eco-primary">Swap</span>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-4 line-clamp-2">A set of five durable cotton shopping bags, great for zero-waste living. Looking to trade for a small houseplant!</p>
+                                <div class="flex justify-between items-center text-sm text-gray-500">
+                                    <span class="flex items-center">
+                                        <i data-lucide="map-pin" class="w-4 h-4 mr-1"></i>
+                                        Downtown Area
+                                    </span>
+                                    <a href="#" onclick="renderPage('transaction')" class="text-eco-secondary hover:text-cyan-700 font-medium transition duration-150">View Offer &rarr;</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Listing Card 2: Organic Compost -->
+                        <div class="bg-white rounded-xl shadow-xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                            <!-- Placeholder Image (400x250) -->
+                            <img src="https://placehold.co/400x250/06B6D4/ffffff?text=Organic+Compost" 
+                                alt="5 Gallons of Organic Worm Compost" 
+                                class="w-full h-48 object-cover"
+                                onerror="this.onerror=null;this.src='https://placehold.co/400x250/06B6D4/ffffff?text=Image+Unavailable';">
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="text-xl font-bold text-eco-dark">5 Gallons Worm Compost</h3>
+                                    <span class="text-sm font-semibold px-3 py-1 rounded-full bg-eco-secondary/20 text-eco-secondary">Giveaway</span>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-4 line-clamp-2">High-quality organic vermicompost, perfect for boosting your vegetable garden this season. Free for pickup!</p>
+                                <div class="flex justify-between items-center text-sm text-gray-500">
+                                    <span class="flex items-center">
+                                        <i data-lucide="map-pin" class="w-4 h-4 mr-1"></i>
+                                        North End Suburb
+                                    </span>
+                                    <a href="#" onclick="renderPage('transaction')" class="text-eco-secondary hover:text-cyan-700 font-medium transition duration-150">View Offer &rarr;</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Listing Card 3: Used Blender -->
+                        <div class="bg-white rounded-xl shadow-xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                            <!-- Placeholder Image (400x250) -->
+                            <img src="https://placehold.co/400x250/4B5563/ffffff?text=Used+Blender" 
+                                alt="Barely Used High-Powered Blender" 
+                                class="w-full h-48 object-cover"
+                                onerror="this.onerror=null;this.src='https://placehold.co/400x250/4B5563/ffffff?text=Image+Unavailable';">
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="text-xl font-bold text-eco-dark">High-Powered Blender</h3>
+                                    <span class="text-sm font-semibold px-3 py-1 rounded-full bg-gray-500/20 text-gray-700">Trade/Sell</span>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-4 line-clamp-2">Excellent condition blender, only used a few times. Seeking gardening tools or a fair cash offer.</p>
+                                <div class="flex justify-between items-center text-sm text-gray-500">
+                                    <span class="flex items-center">
+                                        <i data-lucide="map-pin" class="w-4 h-4 mr-1"></i>
+                                        University District
+                                    </span>
+                                    <a href="#" onclick="renderPage('transaction')" class="text-eco-secondary hover:text-cyan-700 font-medium transition duration-150">View Offer &rarr;</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-12">
+                        <a href="#" onclick="showMessage('Exploring all listings!', 'info')" class="inline-flex items-center px-6 py-3 border border-eco-primary text-base font-medium rounded-full text-eco-primary bg-white hover:bg-eco-primary hover:text-white transition duration-200 shadow-md">
+                            Explore All Listings
+                        </a>
+                    </div>
+                </section>
+            `;
+        }
+
+        /**
+         * The Auth Page template (Login/Signup).
+         */
+        function getAuthPageHtml(isLogin) {
+            const title = isLogin ? 'Welcome Back' : 'Create an EcoExchange Account';
+            const buttonText = isLogin ? 'Log In' : 'Sign Up';
+            const switchText = isLogin ? 'Need an account? Sign Up' : 'Already a member? Log In';
+            const switchMode = isLogin ? 'signup' : 'login';
+            
+            return `
+                <section class="flex justify-center items-center py-16">
+                    <div class="w-full max-w-md bg-white p-8 sm:p-10 rounded-2xl shadow-2xl border-t-4 border-eco-secondary">
+                        <h2 class="text-3xl font-bold text-center text-eco-dark mb-2">${title}</h2>
+                        <p class="text-center text-gray-500 mb-8">${isLogin ? 'Join the sustainable community.' : 'Start swapping for a better world.'}</p>
+                        
+                        <form id="authForm" class="space-y-6">
+                            <!-- Email Input -->
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                                <input type="email" id="email" name="email" required
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-eco-primary focus:border-eco-primary transition duration-150"
+                                       placeholder="you@example.com">
+                            </div>
+                            
+                            <!-- Password Input -->
+                            <div>
+                                <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                                <input type="password" id="password" name="password" required
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-eco-primary focus:border-eco-primary transition duration-150"
+                                       placeholder="••••••••">
+                            </div>
+                            
+                            <!-- Confirm Password (Only for Signup) -->
+                            ${isLogin ? '' : `
+                                <div>
+                                    <label for="confirm_password" class="block text-sm font-medium text-gray-700 mb-1">Confirm Password</label>
+                                    <input type="password" id="confirm_password" name="confirm_password" required
+                                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-eco-primary focus:border-eco-primary transition duration-150"
+                                           placeholder="••••••••">
+                                </div>
+                            `}
+
+                            <!-- Submit Button -->
+                            <button type="submit" 
+                                    class="w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-lg shadow-md text-base font-medium text-white bg-eco-secondary hover:bg-cyan-700 transition duration-200 transform hover:scale-[1.01]">
+                                <i data-lucide="${isLogin ? 'log-in' : 'user-plus'}" class="w-5 h-5 mr-2"></i>
+                                ${buttonText}
+                            </button>
+                        </form>
+
+                        <div class="mt-6 text-center">
+                            <button onclick="toggleAuthMode('${switchMode}')" class="text-sm font-medium text-eco-primary hover:text-emerald-700 transition duration-150">
+                                ${switchText}
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        /**
+         * The Transaction Page template (Exchange Confirmation).
+         */
+        function getTransactionPageHtml() {
+            return `
+                <section class="max-w-4xl mx-auto py-12">
+                    <div class="bg-white p-8 sm:p-12 rounded-2xl shadow-2xl border-l-4 border-eco-primary">
+                        <h2 class="text-4xl font-extrabold text-eco-dark mb-2 flex items-center">
+                            <i data-lucide="handshake" class="w-8 h-8 mr-3 text-eco-primary"></i>
+                            Confirm Your Exchange
+                        </h2>
+                        <p class="text-lg text-gray-500 mb-10">You're one step closer to a successful, sustainable trade!</p>
+
+                        <div class="space-y-8">
+                            <!-- Item Details -->
+                            <div class="border-b pb-6 border-gray-100">
+                                <h3 class="text-2xl font-semibold text-eco-dark mb-4">Item Details: Handmade Shopping Bags</h3>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <p class="text-gray-600"><strong>Seller:</strong> Jane D.</p>
+                                        <p class="text-gray-600"><strong>Location:</strong> Downtown Area</p>
+                                        <p class="text-gray-600"><strong>Exchange Type:</strong> Swap (for a houseplant)</p>
+                                    </div>
+                                    <img src="https://placehold.co/150x100/10B981/ffffff?text=Item" 
+                                        alt="Item to be exchanged" 
+                                        class="w-32 h-20 object-cover rounded-lg shadow-md"/>
+                                </div>
+                            </div>
+
+                            <!-- Proposed Exchange -->
+                            <div class="border-b pb-6 border-gray-100">
+                                <h3 class="text-2xl font-semibold text-eco-dark mb-4">Your Proposal</h3>
+                                <p class="text-gray-600 italic">"I would like to trade a small potted basil plant for your reusable bags. Available for pickup Saturday."</p>
+                            </div>
+
+                            <!-- Confirmation Area -->
+                            <div>
+                                <h3 class="text-2xl font-semibold text-eco-dark mb-4">Next Steps</h3>
+                                <p class="text-gray-700 mb-6">By clicking "Confirm Exchange," you are initiating a private chat with the seller to finalize meeting details and the item transfer.</p>
+                                
+                                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                                    <button onclick="handleConfirmExchange()" 
+                                            class="flex-1 flex justify-center items-center py-3 px-6 rounded-full text-white bg-eco-primary hover:bg-emerald-600 transition duration-200 shadow-lg transform hover:scale-[1.01]">
+                                        <i data-lucide="check-circle" class="w-5 h-5 mr-2"></i>
+                                        Confirm Exchange
+                                    </button>
+                                    <button onclick="renderPage('home')" 
+                                            class="flex-1 flex justify-center items-center py-3 px-6 rounded-full text-eco-dark border border-gray-300 bg-gray-100 hover:bg-gray-200 transition duration-200">
+                                        Cancel and Go Back
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        /**
+         * The How It Works Page template.
+         */
+        function getHowItWorksPageHtml() {
+            return `
+                <section class="py-12 text-center">
+                    <h2 class="text-5xl font-extrabold text-eco-dark mb-4">How EcoExchange Works</h2>
+                    <p class="text-xl text-gray-500 mb-12 max-w-3xl mx-auto">
+                        Turn your pre-loved items and skills into something new in three simple, sustainable steps.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                        
+                        <!-- Step 1: List It -->
+                        <div class="step-card p-6 bg-white rounded-xl shadow-xl transform hover:shadow-2xl transition duration-300">
+                            <div class="step-icon w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl font-bold border-4 border-white">
+                                <i data-lucide="upload" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-eco-dark mb-3">1. Post Your Offer</h3>
+                            <p class="text-gray-600">
+                                Snap a quick picture and describe the item or service you want to swap. Be clear about what you are **looking for** in return.
+                            </p>
+                        </div>
+                        
+                        <!-- Step 2: Swap It -->
+                        <div class="step-card p-6 bg-white rounded-xl shadow-xl transform hover:shadow-2xl transition duration-300">
+                            <div class="step-icon w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl font-bold border-4 border-white">
+                                <i data-lucide="message-square-text" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-eco-dark mb-3">2. Agree on a Swap</h3>
+                            <p class="text-gray-600">
+                                Connect with interested users via our secure chat. Discuss the terms, confirm the items, and agree on a trade.
+                            </p>
+                        </div>
+
+                        <!-- Step 3: Enjoy It -->
+                        <div class="step-card p-6 bg-white rounded-xl shadow-xl transform hover:shadow-2xl transition duration-300">
+                            <div class="step-icon w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl font-bold border-4 border-white">
+                                <i data-lucide="map-pin" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-eco-dark mb-3">3. Meet & Exchange</h3>
+                            <p class="text-gray-600">
+                                Arrange a safe, local meeting spot to complete the exchange. Enjoy your new item and the feeling of conscious consumption!
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-16 bg-eco-primary/10 p-8 rounded-xl shadow-inner max-w-4xl mx-auto">
+                        <h4 class="text-2xl font-bold text-eco-primary mb-3">Sustainability Score!</h4>
+                        <p class="text-eco-dark">Every exchange tracks your **Carbon Footprint Savings**. The more you swap, the greener your profile gets!</p>
+                        <button onclick="renderPage('post-item')" class="mt-6 inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-full text-white bg-eco-primary hover:bg-emerald-700 transition duration-200 shadow-md">
+                            <i data-lucide="plus-circle" class="w-5 h-5 mr-2"></i>
+                            Post Your First Item!
+                        </button>
+                    </div>
+                </section>
+            `;
+        }
+        
+        /**
+         * The Community Page template.
+         */
+        function getCommunityPageHtml() {
+            return `
+                <section class="py-12">
+                    <header class="text-center mb-12">
+                        <h2 class="text-5xl font-extrabold text-eco-dark mb-4">The EcoExchange Community</h2>
+                        <p class="text-xl text-gray-500 max-w-3xl mx-auto">
+                            We are more than a marketplace; we are a network of neighbors committed to circular living and mutual support.
+                        </p>
+                    </header>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 max-w-6xl mx-auto">
+                        
+                        <!-- Column 1: Core Values -->
+                        <div class="lg:col-span-1 bg-white p-8 rounded-2xl shadow-xl border-t-4 border-eco-secondary">
+                            <h3 class="text-2xl font-bold text-eco-secondary mb-6 flex items-center">
+                                <i data-lucide="heart" class="w-6 h-6 mr-2"></i>
+                                Our Core Values
+                            </h3>
+                            <ul class="space-y-4">
+                                <li class="flex items-start space-x-3">
+                                    <i data-lucide="recycle" class="w-6 h-6 text-eco-primary mt-1 flex-shrink-0"></i>
+                                    <div>
+                                        <p class="font-semibold text-eco-dark">Conscious Consumption</p>
+                                        <p class="text-sm text-gray-600">Prioritizing reuse and reduction over buying new.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start space-x-3">
+                                    <i data-lucide="users" class="w-6 h-6 text-eco-primary mt-1 flex-shrink-0"></i>
+                                    <div>
+                                        <p class="font-semibold text-eco-dark">Local & Neighborly</p>
+                                        <p class="text-sm text-gray-600">Fostering strong, trustworthy local connections.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start space-x-3">
+                                    <i data-lucide="shield-check" class="w-6 h-6 text-eco-primary mt-1 flex-shrink-0"></i>
+                                    <div>
+                                        <p class="font-semibold text-eco-dark">Safety & Respect</p>
+                                        <p class="text-sm text-gray-600">Treating every member and item with kindness and integrity.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Column 2: Forum Feed (Mock) -->
+                        <div class="lg:col-span-2 space-y-6">
+                            <h3 class="text-3xl font-bold text-eco-dark mb-4 flex items-center">
+                                <i data-lucide="speech" class="w-7 h-7 mr-2 text-eco-primary"></i>
+                                Local Community Feed
+                            </h3>
+
+                            <!-- Post 1 -->
+                            <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-eco-primary/50">
+                                <p class="text-sm text-gray-500 mb-2">Posted by **Alex M.** in **Gardening** | 2 hours ago</p>
+                                <p class="text-lg font-medium text-eco-dark">"Does anyone have extra tomato cages they'd be willing to swap for some fresh eggs?"</p>
+                                <div class="mt-3 flex space-x-4 text-sm text-gray-500">
+                                    <span class="flex items-center"><i data-lucide="thumbs-up" class="w-4 h-4 mr-1"></i> 14 Likes</span>
+                                    <span class="flex items-center"><i data-lucide="message-square" class="w-4 h-4 mr-1"></i> 3 Replies</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Post 2 -->
+                            <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-eco-secondary/50">
+                                <p class="text-sm text-gray-500 mb-2">Posted by **Priya K.** in **Skillshare** | Yesterday</p>
+                                <p class="text-lg font-medium text-eco-dark">"Offering basic sewing lessons in exchange for help setting up a small home network. DM me!"</p>
+                                <div class="mt-3 flex space-x-4 text-sm text-gray-500">
+                                    <span class="flex items-center"><i data-lucide="thumbs-up" class="w-4 h-4 mr-1"></i> 28 Likes</span>
+                                    <span class="flex items-center"><i data-lucide="message-square" class="w-4 h-4 mr-1"></i> 7 Replies</span>
+                                </div>
+                            </div>
+
+                            <button onclick="showMessage('Simulating posting to the forum...', 'success')" class="w-full mt-4 flex items-center justify-center py-3 px-4 border border-transparent rounded-full shadow-md text-base font-medium text-white bg-eco-secondary hover:bg-cyan-700 transition duration-200">
+                                <i data-lucide="message-square-plus" class="w-5 h-5 mr-2"></i>
+                                Post to the Community
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        /**
+         * The Post Item Page template.
+         */
+        function getPostItemPageHtml() {
+            return `
+                <section class="max-w-4xl mx-auto py-12">
+                    <div class="bg-white p-8 sm:p-12 rounded-2xl shadow-2xl border-t-4 border-eco-primary">
+                        <h2 class="text-4xl font-extrabold text-eco-dark mb-2 flex items-center">
+                            <i data-lucide="plus-circle" class="w-8 h-8 mr-3 text-eco-primary"></i>
+                            Create a New Listing
+                        </h2>
+                        <p class="text-lg text-gray-500 mb-10">Share your item with the community and make a sustainable swap.</p>
+
+                        <form id="postItemForm" class="space-y-10">
+                            <!-- Section 1: Item Details -->
+                            <div class="space-y-6">
+                                <h3 class="text-2xl font-bold text-eco-secondary border-b pb-2">1. Item Information</h3>
+                                
+                                <div>
+                                    <label for="item_name" class="block text-sm font-medium text-gray-700 mb-1">Item Name (e.g., Rare Succulent, barely used Hand Drill)</label>
+                                    <input type="text" id="item_name" name="item_name" required
+                                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-eco-primary focus:border-eco-primary transition duration-150"
+                                           placeholder="What are you offering?">
+                                </div>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="category" class="block text-sm font-medium text-gray-700 mb-1">Category</label>
+                                        <select id="category" name="category" required
+                                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-eco-primary focus:border-eco-primary transition duration-150">
+                                            <option value="">Select a Category</option>
+                                            <option value="books">Books & Media</option>
+                                            <option value="clothing">Clothing & Accessories</option>
+                                            <option value="home">Home & Garden</option>
+                                            <option value="tools">Tools & Equipment</option>
+                                            <option value="services">Skills & Services</option>
+                                            <option value="other">Other Sustainable Goods</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="location" class="block text-sm font-medium text-gray-700 mb-1">Approximate Location</label>
+                                        <input type="text" id="location" name="location" required
+                                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-eco-primary focus:border-eco-primary transition duration-150"
+                                               placeholder="e.g., North End, City Center">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="description" class="block text-sm font-medium text-gray-700 mb-1">Detailed Description (Condition, age, why you're listing it)</label>
+                                    <textarea id="description" name="description" rows="4" required
+                                              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-eco-primary focus:border-eco-primary transition duration-150"
+                                              placeholder="Describe the item's condition, size, and any important details."></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Section 2: Exchange Type -->
+                            <div class="space-y-6">
+                                <h3 class="text-2xl font-bold text-eco-secondary border-b pb-2">2. Exchange Preference</h3>
+
+                                <div class="flex flex-col sm:flex-row gap-4">
+                                    <label class="flex items-center space-x-3 p-4 bg-gray-50 rounded-lg border border-gray-200 flex-1 cursor-pointer hover:bg-eco-primary/10 transition duration-150">
+                                        <input type="radio" name="exchange_type" value="swap" class="form-radio text-eco-primary h-5 w-5" checked>
+                                        <span class="font-medium text-eco-dark">Swap / Barter</span>
+                                        <i data-lucide="refresh-cw" class="w-5 h-5 text-eco-primary"></i>
+                                    </label>
+                                    <label class="flex items-center space-x-3 p-4 bg-gray-50 rounded-lg border border-gray-200 flex-1 cursor-pointer hover:bg-eco-primary/10 transition duration-150">
+                                        <input type="radio" name="exchange_type" value="giveaway" class="form-radio text-eco-primary h-5 w-5">
+                                        <span class="font-medium text-eco-dark">Free Giveaway</span>
+                                        <i data-lucide="gift" class="w-5 h-5 text-eco-primary"></i>
+                                    </label>
+                                    <label class="flex items-center space-x-3 p-4 bg-gray-50 rounded-lg border border-gray-200 flex-1 cursor-pointer hover:bg-eco-primary/10 transition duration-150">
+                                        <input type="radio" name="exchange_type" value="trade_sell" class="form-radio text-eco-primary h-5 w-5">
+                                        <span class="font-medium text-eco-dark">Trade / Sell (Hybrid)</span>
+                                        <i data-lucide="coins" class="w-5 h-5 text-eco-primary"></i>
+                                    </label>
+                                </div>
+
+                                <div>
+                                    <label for="looking_for" class="block text-sm font-medium text-gray-700 mb-1">What are you looking for in return? (Optional)</label>
+                                    <textarea id="looking_for" name="looking_for" rows="3" 
+                                              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-eco-primary focus:border-eco-primary transition duration-150"
+                                              placeholder="e.g., A small hand mixer, a bag of soil, or a cash offer of $15."></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Section 3: Media Upload -->
+                            <div class="space-y-6">
+                                <h3 class="text-2xl font-bold text-eco-secondary border-b pb-2">3. Item Photos</h3>
+                                <div class="flex items-center justify-center w-full">
+                                    <label for="dropzone-file" class="flex flex-col items-center justify-center w-full h-40 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 hover:bg-gray-100 transition duration-150">
+                                        <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                                            <i data-lucide="image-plus" class="w-8 h-8 mb-3 text-gray-500"></i>
+                                            <p class="mb-2 text-sm text-gray-500"><span class="font-semibold">Click to upload</span> or drag and drop</p>
+                                            <p class="text-xs text-gray-500">PNG, JPG, or GIF (MAX. 800x400)</p>
+                                        </div>
+                                        <input id="dropzone-file" type="file" class="hidden" multiple />
+                                    </label>
+                                </div> 
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" 
+                                    class="w-full flex justify-center items-center py-4 px-4 border border-transparent rounded-lg shadow-xl text-lg font-bold text-white bg-eco-primary hover:bg-emerald-600 transition duration-200 transform hover:scale-[1.01]">
+                                <i data-lucide="save" class="w-6 h-6 mr-3"></i>
+                                Publish Listing
+                            </button>
+                        </form>
+                    </div>
+                </section>
+            `;
+        }
+
+
+        // --- Routing and Rendering Logic ---
+
+        function renderPage(pageName, data = {}) {
+            currentPage = pageName;
+            // Use the hardcoded mainContainerId to find the container
+            const container = document.getElementById(mainContainerId);
+            let htmlContent = '';
+            
+            // Check if container exists before trying to set innerHTML
+            if (!container) {
+                console.error(`Error: Main content container with ID '${mainContainerId}' not found.`);
+                return; 
+            }
+
+            window.scrollTo(0, 0); // Scroll to top on page change
+
+            switch (pageName) {
+                case 'home':
+                    htmlContent = getHomePageHtml();
+                    break;
+                case 'auth':
+                    // data.isLogin determines if it starts in login mode (default true)
+                    htmlContent = getAuthPageHtml(data.isLogin !== false);
+                    break;
+                case 'transaction':
+                    htmlContent = getTransactionPageHtml();
+                    break;
+                case 'how-it-works':
+                    htmlContent = getHowItWorksPageHtml();
+                    break;
+                case 'community':
+                    htmlContent = getCommunityPageHtml();
+                    break;
+                case 'post-item':
+                    htmlContent = getPostItemPageHtml();
+                    break;
+                default:
+                    htmlContent = getHomePageHtml();
+                    currentPage = 'home';
+            }
+
+            container.innerHTML = htmlContent;
+            
+            // Re-initialize event listeners and icons for the newly rendered content
+            initPageListeners(pageName);
+            lucide.createIcons();
+        }
+
+        function initPageListeners(pageName) {
+            // Re-attach search form listener (only needed on home page)
+            if (pageName === 'home') {
+                const searchForm = document.getElementById('searchForm');
+                if (searchForm) {
+                    searchForm.addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        showMessage('Searching for sustainable exchanges...', 'info');
+                    });
+                }
+            }
+            
+            // Auth Form Listener
+            if (pageName === 'auth') {
+                const authForm = document.getElementById('authForm');
+                if (authForm) {
+                    authForm.addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        const isLogin = authForm.querySelector('button[type="submit"]').textContent.trim() === 'Log In';
+                        const action = isLogin ? 'Logging in' : 'Signing up';
+                        showMessage(`${action} successful! Redirecting to home.`, 'success');
+                        setTimeout(() => renderPage('home'), 1500);
+                    });
+                }
+            }
+            
+            // Post Item Form Listener (NEW)
+            if (pageName === 'post-item') {
+                const postItemForm = document.getElementById('postItemForm');
+                if (postItemForm) {
+                    postItemForm.addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        // Get item name for message
+                        const itemName = document.getElementById('item_name').value || 'your item';
+                        showMessage(`Success! Listing "${itemName}" is now live!`, 'success');
+                        // Simulate redirecting to the new listing's page or home
+                        setTimeout(() => renderPage('home'), 2000);
+                    });
+                }
+            }
+
+            // Global listeners (for header buttons that trigger page changes)
+            const menuButton = document.getElementById('menuButton');
+            const mobileMenu = document.getElementById('mobileMenu');
+            if (menuButton && mobileMenu) {
+                menuButton.onclick = () => mobileMenu.classList.toggle('hidden');
+            }
+            
+            // Update Post Item button to route to new page
+            const postItemButton = document.getElementById('postItemButton');
+            if (postItemButton) {
+                postItemButton.onclick = () => renderPage('post-item');
+            }
+            
+            // Profile link for desktop
+            document.getElementById('profileLink').onclick = () => renderPage('auth', { isLogin: true }); 
+            
+            // Profile link for mobile
+            const mobileProfileLink = document.getElementById('mobileProfileLink');
+            if(mobileProfileLink) {
+                mobileProfileLink.onclick = () => {
+                    mobileMenu.classList.add('hidden'); // Close mobile menu
+                    renderPage('auth', { isLogin: true });
+                };
+            }
+            
+            // Mobile Post Item Button - Check and update the inline handler in the HTML body as well.
+        }
+
+        // Auth mode toggle function (called from the Auth template)
+        function toggleAuthMode(mode) {
+            renderPage('auth', { isLogin: mode === 'login' });
+        }
+        
+        // Transaction confirmation handler
+        function handleConfirmExchange() {
+            showMessage('Exchange Confirmed! You can now chat with the seller.', 'success');
+            // Simulate a return to a dashboard or a success screen
+            setTimeout(() => renderPage('home'), 2000); 
+        }
+
+
+        // --- App Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPage('home'); // Start on the home page
+        });
+    </script>
+</head>
+<body class="min-h-screen text-eco-dark">
+
+    <!-- Message Box Container -->
+    <div id="messageBox" class="message-box">
+        <div id="messageIcon" class="w-6 h-6"></div>
+        <span id="messageText" class="font-medium"></span>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a href="#" onclick="renderPage('home')" class="flex items-center space-x-2 text-2xl font-bold text-eco-primary">
+                    <i data-lucide="leaf" class="w-7 h-7"></i>
+                    <span>EcoExchange</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-6">
+                    <a href="#" onclick="renderPage('home')" class="text-eco-dark hover:text-eco-primary transition duration-150 font-medium">Browse</a>
+                    <a href="#" onclick="renderPage('how-it-works')" class="text-eco-dark hover:text-eco-primary transition duration-150 font-medium">How It Works</a>
+                    <a href="#" onclick="renderPage('community')" class="text-eco-dark hover:text-eco-primary transition duration-150 font-medium">Community</a>
+                    <a href="#" id="profileLink" class="text-eco-dark hover:text-eco-primary transition duration-150 font-medium">Profile / Login</a>
+                </nav>
+
+                <!-- Post Item Button -->
+                <button id="postItemButton" class="hidden md:inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-full shadow-lg text-white bg-eco-primary hover:bg-emerald-600 transition duration-150 transform hover:scale-105">
+                    <i data-lucide="plus-circle" class="w-5 h-5 mr-2"></i>
+                    Post Item
+                </button>
+
+                <!-- Mobile Menu Button -->
+                <button id="menuButton" class="md:hidden p-2 rounded-lg text-eco-dark hover:bg-gray-100 focus:outline-none">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white border-t border-gray-100">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#" onclick="renderPage('home'); document.getElementById('mobileMenu').classList.add('hidden');" class="block px-3 py-2 rounded-md text-base font-medium text-eco-dark hover:bg-gray-50">Browse</a>
+                <a href="#" onclick="renderPage('how-it-works'); document.getElementById('mobileMenu').classList.add('hidden');" class="block px-3 py-2 rounded-md text-base font-medium text-eco-dark hover:bg-gray-50">How It Works</a>
+                <a href="#" onclick="renderPage('community'); document.getElementById('mobileMenu').classList.add('hidden');" class="block px-3 py-2 rounded-md text-base font-medium text-eco-dark hover:bg-gray-50">Community</a>
+                <a href="#" id="mobileProfileLink" class="block px-3 py-2 rounded-md text-base font-medium text-eco-dark hover:bg-gray-50">Profile / Login</a>
+                <!-- Updated Mobile Post Item Button -->
+                <button onclick="renderPage('post-item'); document.getElementById('mobileMenu').classList.add('hidden');" class="w-full text-left px-3 py-2 rounded-md text-base font-medium text-white bg-eco-primary hover:bg-emerald-600 mt-2">Post Item</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container (Dynamic Rendering) -->
+    <main id="main-content-container" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Content will be injected here by JavaScript -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-eco-dark text-white mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <!-- Column 1: Logo and Tagline -->
+                <div>
+                    <a href="#" onclick="renderPage('home')" class="flex items-center space-x-2 text-xl font-bold text-eco-primary mb-3">
+                        <i data-lucide="leaf" class="w-6 h-6"></i>
+                        <span>EcoExchange</span>
+                    </a>
+                    <p class="text-sm text-gray-400">Making sustainable exchanges easy, local, and rewarding.</p>
+                </div>
+                <!-- Column 2: Navigation -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-3">About</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" onclick="showMessage('Our Mission page clicked', 'info')" class="hover:text-eco-primary transition duration-150">Our Mission</a></li>
+                        <li><a href="#" onclick="showMessage('Careers page clicked', 'info')" class="hover:text-eco-primary transition duration-150">Careers</a></li>
+                        <li><a href="#" onclick="showMessage('Press page clicked', 'info')" class="hover:text-eco-primary transition duration-150">Press</a></li>
+                    </ul>
+                </div>
+                <!-- Column 3: Support -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-3">Support</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" onclick="showMessage('Help Center page clicked', 'info')" class="hover:text-eco-primary transition duration-150">Help Center</a></li>
+                        <li><a href="#" onclick="showMessage('FAQs page clicked', 'info')" class="hover:text-eco-primary transition duration-150">FAQs</a></li>
+                        <li><a href="#" onclick="showMessage('Trust & Safety page clicked', 'info')" class="hover:text-eco-primary transition duration-150">Trust & Safety</a></li>
+                    </ul>
+                </div>
+                <!-- Column 4: Community -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-3">Legal</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" onclick="showMessage('Terms page clicked', 'info')" class="hover:text-eco-primary transition duration-150">Terms of Service</a></li>
+                        <li><a href="#" onclick="showMessage('Privacy Policy page clicked', 'info')" class="hover:text-eco-primary transition duration-150">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mt-10 pt-6 border-t border-gray-700 text-center text-sm text-gray-400">
+                &copy; 2025 EcoExchange. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoExchange – Home</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "eco-primary": "#10B981",
+              "eco-secondary": "#06B6D4",
+              "eco-dark": "#1F2937",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+
+  <body class="bg-green-50 text-eco-dark">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <!-- Logo -->
+          <a
+            href="home.html"
+            onclick="renderPage('home')"
+            class="flex items-center space-x-2 text-2xl font-bold text-eco-primary"
+          >
+            <i data-lucide="leaf" class="w-7 h-7"></i>
+            <span>EcoExchange</span>
+          </a>
+
+          <!-- Desktop Navigation -->
+          <nav class="hidden md:flex space-x-6">
+            <a
+              href="home.html"
+              onclick="renderPage('home')"
+              class="text-eco-dark hover:text-eco-primary transition duration-150 font-medium"
+              >Browse</a
+            >
+            <a
+              href="howitworks.html"
+              onclick="renderPage('how-it-works')"
+              class="text-eco-dark hover:text-eco-primary transition duration-150 font-medium"
+              >How It Works</a
+            >
+            <a
+              href="community.html"
+              onclick="renderPage('community')"
+              class="text-eco-dark hover:text-eco-primary transition duration-150 font-medium"
+              >Community</a
+            >
+            <a
+              href="login.html"
+              id="profileLink"
+              class="text-eco-dark hover:text-eco-primary transition duration-150 font-medium"
+              >Profile / Login</a
+            >
+          </nav>
+
+          <!-- Post Item Button -->
+          <button
+            onclick="window.location.href='post.html'"
+            id="postItemButton"
+            class="hidden md:inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-full shadow-lg text-white bg-eco-primary hover:bg-emerald-600 transition duration-150 transform hover:scale-105"
+          >
+            <i data-lucide="plus-circle" class="w-5 h-5 mr-2"></i>
+            Post Item
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4">
+      <!-- Hero Section & Search -->
+      <section
+        class="text-center mb-16 bg-white p-8 sm:p-12 rounded-2xl shadow-xl border-t-4 border-eco-primary"
+      >
+        <h1 class="text-4xl sm:text-5xl font-extrabold mb-4 leading-tight">
+          Swap Goodness. <span class="text-eco-primary">Live Sustainably.</span>
+        </h1>
+        <p class="text-xl text-gray-500 mb-8">
+          The leading community for exchanging pre-loved goods, homemade, and
+          sustainable items.
+        </p>
+
+        <form class="max-w-3xl mx-auto">
+          <div
+            class="relative flex rounded-full shadow-lg overflow-hidden border-2 border-eco-secondary/50"
+          >
+            <i
+              data-lucide="search"
+              class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5 hidden sm:block"
+            ></i>
+            <input
+              type="search"
+              placeholder="Search for books, clothes, tools, or services..."
+              class="w-full px-4 sm:pl-12 py-4 text-lg border-none focus:ring-0"
+              name="query"
+            />
+            <button
+              type="submit"
+              class="flex items-center justify-center px-6 text-white bg-eco-secondary hover:bg-cyan-700 font-semibold"
+            >
+              <span class="hidden sm:inline">Search</span>
+              <i data-lucide="search" class="w-6 h-6 sm:hidden"></i>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Categories -->
+      <section class="mb-16">
+        <h2 class="text-3xl font-bold mb-6 text-center">
+          Popular Exchange Categories
+        </h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div
+            class="text-center p-6 bg-white rounded-xl shadow-md border-b-4 border-amber-500"
+          >
+            <i
+              data-lucide="book-open"
+              class="w-10 h-10 text-amber-600 mx-auto mb-3"
+            ></i>
+            <p class="font-semibold text-lg">Books & Media</p>
+            <p class="text-sm text-gray-500">Read, swap, and learn.</p>
+          </div>
+
+          <div
+            class="text-center p-6 bg-white rounded-xl shadow-md border-b-4 border-sky-500"
+          >
+            <i
+              data-lucide="shirt"
+              class="w-10 h-10 text-sky-600 mx-auto mb-3"
+            ></i>
+            <p class="font-semibold text-lg">Clothing</p>
+            <p class="text-sm text-gray-500">Pre-loved fashion.</p>
+          </div>
+
+          <div
+            class="text-center p-6 bg-white rounded-xl shadow-md border-b-4 border-lime-500"
+          >
+            <i
+              data-lucide="flower"
+              class="w-10 h-10 text-lime-600 mx-auto mb-3"
+            ></i>
+            <p class="font-semibold text-lg">Home & Garden</p>
+            <p class="text-sm text-gray-500">Plants, tools, and decor.</p>
+          </div>
+
+          <div
+            class="text-center p-6 bg-white rounded-xl shadow-md border-b-4 border-indigo-500"
+          >
+            <i
+              data-lucide="tool"
+              class="w-10 h-10 text-indigo-600 mx-auto mb-3"
+            ></i>
+            <p class="font-semibold text-lg">Skill Services</p>
+            <p class="text-sm text-gray-500">Swap time and talent.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Listings -->
+      <section class="mb-16">
+        <h2 class="text-3xl font-bold mb-6 text-center">
+          Latest Swaps Near You
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="bg-white rounded-xl shadow-xl overflow-hidden">
+            <img
+              src="https://placehold.co/400x250/10B981/ffffff?text=Reusable+Bags"
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-6">
+              <h3 class="text-xl font-bold">Handmade Shopping Bags</h3>
+              <p class="text-sm text-gray-600 mb-4">
+                A set of durable cotton bags. Looking to trade for a small
+                houseplant!
+              </p>
+              <span class="text-sm text-gray-500">Downtown Area</span>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl shadow-xl overflow-hidden">
+            <img
+              src="https://placehold.co/400x250/06B6D4/ffffff?text=Organic+Compost"
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-6">
+              <h3 class="text-xl font-bold">Worm Compost</h3>
+              <p class="text-sm text-gray-600 mb-4">
+                Organic compost available for free pickup.
+              </p>
+              <span class="text-sm text-gray-500">North End Suburb</span>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl shadow-xl overflow-hidden">
+            <img
+              src="https://placehold.co/400x250/4B5563/ffffff?text=Used+Blender"
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-6">
+              <h3 class="text-xl font-bold">High-Powered Blender</h3>
+              <p class="text-sm text-gray-600 mb-4">
+                Excellent condition. Seeking gardening tools.
+              </p>
+              <span class="text-sm text-gray-500">University District</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <style>
+      footer {
+        position: dynamic;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        color: white;
+        text-align: center;
+      }
+    </style>
+    <footer class="bg-eco-dark text-white py-6 text-center text-sm">
+      © 2025 EcoExchange. All rights reserved.
+    </footer>
+
+    <script>
+      lucide.createIcons();
+    </script>
+    <!-- API Integration Script -->
+    <script src="app.js"></script>
+  </body>
+</html>

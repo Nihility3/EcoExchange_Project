@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Confirm Exchange | EcoExchange</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "eco-primary": "#10B981",
+              "eco-secondary": "#06B6D4",
+              "eco-dark": "#1F2937",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-green-50 text-eco-dark">
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <!-- Logo -->
+          <a
+            href="home.html"
+            onclick="renderPage('home')"
+            class="flex items-center space-x-2 text-2xl font-bold text-eco-primary"
+          >
+            <i data-lucide="leaf" class="w-7 h-7"></i>
+            <span>EcoExchange</span>
+          </a>
+
+          <!-- Desktop Navigation -->
+          <nav class="hidden md:flex space-x-6">
+            <a
+              href="home.html"
+              onclick="renderPage('home')"
+              class="text-eco-dark hover:text-eco-primary transition duration-150 font-medium"
+              >Browse</a
+            >
+            <a
+              href="howitworks.html"
+              onclick="renderPage('how-it-works')"
+              class="text-eco-dark hover:text-eco-primary transition duration-150 font-medium"
+              >How It Works</a
+            >
+            <a
+              href="community.html"
+              onclick="renderPage('community')"
+              class="text-eco-dark hover:text-eco-primary transition duration-150 font-medium"
+              >Community</a
+            >
+            <a
+              href="login.html"
+              id="profileLink"
+              class="text-eco-dark hover:text-eco-primary transition duration-150 font-medium"
+              >Profile / Login</a
+            >
+          </nav>
+
+          <!-- Post Item Button -->
+          <button
+            onclick="window.location.href='post.html'"
+            id="postItemButton"
+            class="hidden md:inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-full shadow-lg text-white bg-eco-primary hover:bg-emerald-600 transition duration-150 transform hover:scale-105"
+          >
+            <i data-lucide="plus-circle" class="w-5 h-5 mr-2"></i>
+            Post Item
+          </button>
+        </div>
+      </div>
+    </header>
+    <!-- Main Content Container (Dynamic Rendering) -->
+    <main
+      id="main-content-container"
+      class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12"
+    >
+      <!-- Content will be injected here by JavaScript -->
+    </main>
+  </body>
+  <body class="bg-gray-100">
+    <section class="max-w-4xl mx-auto py-12">
+      <div
+        class="bg-white p-8 sm:p-12 rounded-2xl shadow-2xl border-l-4 border-emerald-500"
+      >
+        <h2
+          class="text-4xl font-extrabold text-gray-800 mb-2 flex items-center"
+        >
+          <i data-lucide="handshake" class="w-8 h-8 mr-3 text-emerald-500"></i>
+          Confirm Your Exchange
+        </h2>
+
+        <p class="text-lg text-gray-500 mb-10">
+          You're one step closer to a successful trade!
+        </p>
+
+        <div class="space-y-8">
+          <div class="border-b pb-6">
+            <h3 class="text-2xl font-semibold">Item Details</h3>
+            <p><strong>Seller:</strong> Jane D.</p>
+            <p><strong>Location:</strong> Downtown</p>
+            <p><strong>Exchange:</strong> Swap</p>
+          </div>
+
+          <div class="border-b pb-6">
+            <h3 class="text-2xl font-semibold">Your Proposal</h3>
+            <p class="italic text-gray-600">
+              "I would like to trade a basil plant."
+            </p>
+          </div>
+
+          <div class="flex gap-4">
+            <button class="flex-1 py-3 bg-emerald-500 text-white rounded-full">
+              Confirm Exchange
+            </button>
+            <a
+              href="home.html"
+              class="flex-1 py-3 text-center bg-gray-200 rounded-full"
+            >
+              Cancel
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <style>
+      footer {
+        position: dynamic;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        color: white;
+        text-align: center;
+      }
+    </style>
+    <footer class="bg-eco-dark text-white py-6 text-center text-sm">
+      © 2025 EcoExchange. All rights reserved.
+    </footer>
+
+    <script>
+      lucide.createIcons();
+    </script>
+    <!-- API Integration Script -->
+    <script src="app.js"></script>
+  </body>
+</html>

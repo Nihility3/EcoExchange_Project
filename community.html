@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoExchange – Community</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "eco-primary": "#10B981",
+              "eco-secondary": "#06B6D4",
+              "eco-dark": "#1F2937",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+
+  <body class="bg-green-50 text-eco-dark">
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <!-- Logo -->
+          <a
+            href="home.html"
+            onclick="renderPage('home')"
+            class="flex items-center space-x-2 text-2xl font-bold text-eco-primary"
+          >
+            <i data-lucide="leaf" class="w-7 h-7"></i>
+            <span>EcoExchange</span>
+          </a>
+
+          <!-- Desktop Navigation -->
+          <nav class="hidden md:flex space-x-6">
+            <a
+              href="home.html"
+              onclick="renderPage('home')"
+              class="text-eco-dark hover:text-eco-primary transition duration-150 font-medium"
+              >Browse</a
+            >
+            <a
+              href="howitworks.html"
+              onclick="renderPage('how-it-works')"
+              class="text-eco-dark hover:text-eco-primary transition duration-150 font-medium"
+              >How It Works</a
+            >
+            <a
+              href="community.html"
+              onclick="renderPage('community')"
+              class="text-eco-dark hover:text-eco-primary transition duration-150 font-medium"
+              >Community</a
+            >
+            <a
+              href="login.html"
+              id="profileLink"
+              class="text-eco-dark hover:text-eco-primary transition duration-150 font-medium"
+              >Profile / Login</a
+            >
+          </nav>
+
+          <!-- Post Item Button -->
+          <button
+            onclick="window.location.href='post.html'"
+            id="postItemButton"
+            class="hidden md:inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-full shadow-lg text-white bg-eco-primary hover:bg-emerald-600 transition duration-150 transform hover:scale-105"
+          >
+            <i data-lucide="plus-circle" class="w-5 h-5 mr-2"></i>
+            Post Item
+          </button>
+        </div>
+      </div>
+    </header>
+    <!-- Main Content Container (Dynamic Rendering) -->
+    <main
+      id="main-content-container"
+      class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12"
+    >
+      <!-- Content will be injected here by JavaScript -->
+    </main>
+
+    <!-- Community Section -->
+    <main class="py-12 px-4">
+      <header class="text-center mb-12">
+        <h2 class="text-5xl font-extrabold mb-4">The EcoExchange Community</h2>
+        <p class="text-xl text-gray-500 max-w-3xl mx-auto">
+          We are more than a marketplace; we are a network of neighbors
+          committed to circular living and mutual support.
+        </p>
+      </header>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 max-w-6xl mx-auto">
+        <!-- Core Values -->
+        <div
+          class="bg-white p-8 rounded-2xl shadow-xl border-t-4 border-eco-secondary"
+        >
+          <h3
+            class="text-2xl font-bold text-eco-secondary mb-6 flex items-center gap-2"
+          >
+            <i data-lucide="heart"></i> Our Core Values
+          </h3>
+          <ul class="space-y-4">
+            <li class="flex gap-3">
+              <i data-lucide="recycle" class="text-eco-primary"></i>
+              <div>
+                <p class="font-semibold">Conscious Consumption</p>
+                <p class="text-sm text-gray-600">
+                  Prioritizing reuse and reduction over buying new.
+                </p>
+              </div>
+            </li>
+            <li class="flex gap-3">
+              <i data-lucide="users" class="text-eco-primary"></i>
+              <div>
+                <p class="font-semibold">Local & Neighborly</p>
+                <p class="text-sm text-gray-600">
+                  Fostering strong, trustworthy local connections.
+                </p>
+              </div>
+            </li>
+            <li class="flex gap-3">
+              <i data-lucide="shield-check" class="text-eco-primary"></i>
+              <div>
+                <p class="font-semibold">Safety & Respect</p>
+                <p class="text-sm text-gray-600">
+                  Treating every member with kindness and integrity.
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Community Feed -->
+        <div class="lg:col-span-2 space-y-6">
+          <h3 class="text-3xl font-bold flex items-center gap-2">
+            <i data-lucide="messages-square" class="text-eco-primary"></i>
+            Local Community Feed
+          </h3>
+
+          <!-- Post -->
+          <div
+            class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-eco-primary/50"
+          >
+            <p class="text-sm text-gray-500 mb-2">
+              Posted by <strong>Alex M.</strong> in <strong>Gardening</strong> |
+              2 hours ago
+            </p>
+            <p class="text-lg">
+              “Does anyone have extra tomato cages they'd be willing to swap for
+              some fresh eggs?”
+            </p>
+          </div>
+
+          <!-- Post -->
+          <div
+            class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-eco-secondary/50"
+          >
+            <p class="text-sm text-gray-500 mb-2">
+              Posted by <strong>Priya K.</strong> in
+              <strong>Skillshare</strong> | Yesterday
+            </p>
+            <p class="text-lg">
+              “Offering basic sewing lessons in exchange for help setting up a
+              small home network. DM me!”
+            </p>
+          </div>
+
+          <button
+            class="w-full py-3 rounded-full bg-eco-secondary text-white font-medium hover:bg-cyan-700 transition"
+          >
+            <i data-lucide="message-square-plus" class="inline mr-2"></i>
+            Post to the Community
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <style>
+      footer {
+        position: fixed;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        color: white;
+        text-align: center;
+      }
+    </style>
+    <footer class="bg-eco-dark text-white py-6 text-center text-sm">
+      © 2025 EcoExchange. All rights reserved.
+    </footer>
+
+    <script>
+      lucide.createIcons();
+    </script>
+    <!-- API Integration Script -->
+    <script src="app.js"></script>
+  </body>
+</html>

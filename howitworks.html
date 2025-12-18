@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How EcoExchange Works</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "eco-primary": "#10B981",
+              "eco-secondary": "#06B6D4",
+              "eco-dark": "#1F2937",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-green-50 text-eco-dark">
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <!-- Logo -->
+          <a
+            href="home.html"
+            onclick="renderPage('home')"
+            class="flex items-center space-x-2 text-2xl font-bold text-eco-primary"
+          >
+            <i data-lucide="leaf" class="w-7 h-7"></i>
+            <span>EcoExchange</span>
+          </a>
+
+          <!-- Desktop Navigation -->
+          <nav class="hidden md:flex space-x-6">
+            <a
+              href="home.html"
+              onclick="renderPage('home')"
+              class="text-eco-dark hover:text-eco-primary transition duration-150 font-medium"
+              >Browse</a
+            >
+            <a
+              href="howitworks.html"
+              onclick="renderPage('how-it-works')"
+              class="text-eco-dark hover:text-eco-primary transition duration-150 font-medium"
+              >How It Works</a
+            >
+            <a
+              href="community.html"
+              onclick="renderPage('community')"
+              class="text-eco-dark hover:text-eco-primary transition duration-150 font-medium"
+              >Community</a
+            >
+            <a
+              href="login.html"
+              id="profileLink"
+              class="text-eco-dark hover:text-eco-primary transition duration-150 font-medium"
+              >Profile / Login</a
+            >
+          </nav>
+
+          <!-- Post Item Button -->
+          <button
+            onclick="window.location.href='post.html'"
+            id="postItemButton"
+            class="hidden md:inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-full shadow-lg text-white bg-eco-primary hover:bg-emerald-600 transition duration-150 transform hover:scale-105"
+          >
+            <i data-lucide="plus-circle" class="w-5 h-5 mr-2"></i>
+            Post Item
+          </button>
+        </div>
+      </div>
+    </header>
+    <!-- Main Content Container (Dynamic Rendering) -->
+    <main
+      id="main-content-container"
+      class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12"
+    >
+      <!-- Content will be injected here by JavaScript -->
+    </main>
+  </body>
+  <body class="bg-gray-50 text-gray-900">
+    <main>
+      <section class="py-12 text-center">
+        <h2 class="text-5xl font-extrabold text-eco-dark mb-4">
+          How EcoExchange Works
+        </h2>
+        <p class="text-xl text-gray-500 mb-12 max-w-3xl mx-auto">
+          Turn your pre-loved items and skills into something new in three
+          simple, sustainable steps.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <!-- Step 1: Post Your Offer -->
+          <div
+            class="step-card p-6 bg-white rounded-xl shadow-xl transform hover:shadow-2xl transition duration-300"
+          >
+            <div
+              class="step-icon w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl font-bold border-4 border-white"
+            >
+              <i data-lucide="upload" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-eco-dark mb-3">
+              1. Post Your Offer
+            </h3>
+            <p class="text-gray-600">
+              Snap a quick picture and describe the item or service you want to
+              swap. Be clear about what you are <strong>looking for</strong> in
+              return.
+            </p>
+          </div>
+
+          <!-- Step 2: Agree on a Swap -->
+          <div
+            class="step-card p-6 bg-white rounded-xl shadow-xl transform hover:shadow-2xl transition duration-300"
+          >
+            <div
+              class="step-icon w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl font-bold border-4 border-white"
+            >
+              <i data-lucide="message-square-text" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-eco-dark mb-3">
+              2. Agree on a Swap
+            </h3>
+            <p class="text-gray-600">
+              Connect with interested users via our secure chat. Discuss the
+              terms, confirm the items, and agree on a trade.
+            </p>
+          </div>
+
+          <!-- Step 3: Meet & Exchange -->
+          <div
+            class="step-card p-6 bg-white rounded-xl shadow-xl transform hover:shadow-2xl transition duration-300"
+          >
+            <div
+              class="step-icon w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl font-bold border-4 border-white"
+            >
+              <i data-lucide="map-pin" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-eco-dark mb-3">
+              3. Meet & Exchange
+            </h3>
+            <p class="text-gray-600">
+              Arrange a safe, local meeting spot to complete the exchange. Enjoy
+              your new item and the feeling of conscious consumption!
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="mt-16 bg-eco-primary/10 p-8 rounded-xl shadow-inner max-w-4xl mx-auto"
+        >
+          <h4 class="text-2xl font-bold text-eco-primary mb-3">
+            Sustainability Score!
+          </h4>
+          <p class="text-eco-dark">
+            Every exchange tracks your
+            <strong>Carbon Footprint Savings</strong>. The more you swap, the
+            greener your profile gets!
+          </p>
+          <button
+            onclick="window.location.href='post.html'"
+            class="mt-6 inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-full text-white bg-eco-primary hover:bg-emerald-700 transition duration-200 shadow-md"
+          >
+            <i data-lucide="plus-circle" class="w-5 h-5 mr-2"></i>
+            Post Your First Item!
+          </button>
+        </div>
+      </section>
+    </main>
+    <style>
+      footer {
+        position: dynamic;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        color: white;
+        text-align: center;
+      }
+    </style>
+    <footer class="bg-eco-dark text-white py-6 text-center text-sm">
+      © 2025 EcoExchange. All rights reserved.
+    </footer>
+    <script>
+      lucide.createIcons();
+    </script>
+    <!-- API Integration Script -->
+    <script src="app.js"></script>
+  </body>
+</html>

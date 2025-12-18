@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Create Account • EcoExchange</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "eco-primary": "#10B981",
+              "eco-secondary": "#06B6D4",
+              "eco-dark": "#1F2937",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-green-50 text-eco-dark">
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <!-- Logo -->
+          <a
+            href="home.html"
+            onclick="renderPage('home')"
+            class="flex items-center space-x-2 text-2xl font-bold text-eco-primary"
+          >
+            <i data-lucide="leaf" class="w-7 h-7"></i>
+            <span>EcoExchange</span>
+          </a>
+
+          <!-- Desktop Navigation -->
+          <nav class="hidden md:flex space-x-6">
+            <a
+              href="home.html"
+              onclick="renderPage('home')"
+              class="text-eco-dark hover:text-eco-primary transition duration-150 font-medium"
+              >Browse</a
+            >
+            <a
+              href="howitworks.html"
+              onclick="renderPage('how-it-works')"
+              class="text-eco-dark hover:text-eco-primary transition duration-150 font-medium"
+              >How It Works</a
+            >
+            <a
+              href="community.html"
+              onclick="renderPage('community')"
+              class="text-eco-dark hover:text-eco-primary transition duration-150 font-medium"
+              >Community</a
+            >
+            <a
+              href="login.html"
+              id="profileLink"
+              class="text-eco-dark hover:text-eco-primary transition duration-150 font-medium"
+              >Profile / Login</a
+            >
+          </nav>
+
+          <!-- Post Item Button -->
+          <button
+            onclick="window.location.href='post.html'"
+            id="postItemButton"
+            class="hidden md:inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-full shadow-lg text-white bg-eco-primary hover:bg-emerald-600 transition duration-150 transform hover:scale-105"
+          >
+            <i data-lucide="plus-circle" class="w-5 h-5 mr-2"></i>
+            Post Item
+          </button>
+        </div>
+      </div>
+    </header>
+    <!-- Main Content Container (Dynamic Rendering) -->
+    <main
+      id="main-content-container"
+      class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12"
+    >
+      <!-- Content will be injected here by JavaScript -->
+    </main>
+  </body>
+
+  <body class="bg-gray-50 text-gray-900">
+    <main>
+      <section class="flex justify-center items-center py-16">
+        <div
+          class="w-full max-w-md bg-white p-8 sm:p-10 rounded-2xl shadow-2xl border-t-4 border-eco-secondary"
+        >
+          <h2 class="text-3xl font-bold text-center text-eco-dark mb-2">
+            Create an EcoExchange Account
+          </h2>
+          <p class="text-center text-gray-500 mb-8">
+            Join the sustainable community.
+          </p>
+
+          <form id="authForm" class="space-y-6" action="/login" method="post">
+            <!-- Email -->
+            <div>
+              <label
+                for="email"
+                class="block text-sm font-medium text-gray-700 mb-1"
+                >Email Address</label
+              >
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-eco-primary focus:border-eco-primary transition duration-150"
+                placeholder="you@example.com"
+              />
+            </div>
+
+            <!-- Password -->
+            <div>
+              <label
+                for="password"
+                class="block text-sm font-medium text-gray-700 mb-1"
+                >Password</label
+              >
+              <input
+                type="password"
+                id="password"
+                name="password"
+                required
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-eco-primary focus:border-eco-primary transition duration-150"
+                placeholder="••••••••"
+              />
+            </div>
+
+            <!-- Confirm Password -->
+            <div>
+              <label
+                for="password"
+                class="block text-sm font-medium text-gray-700 mb-1"
+                >Password</label
+              >
+              <input
+                type="password"
+                id="confirm_password"
+                name="confirm_password"
+                required
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-eco-primary focus:border-eco-primary transition duration-150"
+                placeholder="••••••••"
+              />
+            </div>
+
+            <!-- Submit -->
+            <button
+              type="submit"
+              class="w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-lg shadow-md text-base font-medium text-white bg-eco-secondary hover:bg-cyan-700 transition duration-200 transform hover:scale-[1.01]"
+            >
+              <i data-lucide="log-in" class="w-5 h-5 mr-2"></i>
+              Log In
+            </button>
+          </form>
+
+          <div class="mt-6 text-center">
+            <a
+              href="login.html"
+              class="text-sm font-medium text-eco-primary hover:text-emerald-700 transition duration-150"
+            >
+              Already have an account? Log In
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <style>
+      footer {
+        position: dynamic;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        color: white;
+        text-align: center;
+      }
+    </style>
+    <footer class="bg-eco-dark text-white py-6 text-center text-sm">
+      © 2025 EcoExchange. All rights reserved.
+    </footer>
+    <script>
+      lucide.createIcons();
+    </script>
+    <!-- API Integration Script -->
+    <script src="app.js"></script>
+  </body>
+</html>
